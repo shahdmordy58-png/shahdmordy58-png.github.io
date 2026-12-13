@@ -7,189 +7,328 @@
 <meta name="description" content="Shahd Mordy, AI student at Innovation University in Egypt, focused on computational intelligence and data.">
 <style>
   :root{
-    --ink:#0F2E38;
-    --ink-soft:#39525A;
-    --paper:#F7F5F0;
-    --card:#FFFFFF;
-    --accent:#B85C38;
-    --rule:#DCD7CC;
-    --max:960px;
+    --ink:#0B2A33;
+    --ink-2:#123E4A;
+    --paper:#F5F3EE;
+    --white:#FFFFFF;
+    --accent:#E4573D;
+    --muted:#5C737A;
+    --line:#DED9CF;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(11,42,51,.06), 0 12px 28px rgba(11,42,51,.08);
+    --shadow-lg:0 2px 6px rgba(11,42,51,.08), 0 24px 48px rgba(11,42,51,.14);
   }
   *{box-sizing:border-box;}
-  html{-webkit-text-size-adjust:100%;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
   body{
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
+    margin:0;background:var(--paper);color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    font-size:17px;
-    line-height:1.65;
-    -webkit-font-smoothing:antialiased;
+    font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
   }
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px;}
-  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:1px;}
-  a:hover{color:var(--accent);}
-  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px;}
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
 
-  header{padding:96px 0 72px;}
-  .eyebrow{
-    font-size:13px;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--accent);font-weight:600;margin:0 0 20px;
+  /* ---------- nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(245,243,238,.82);
+    backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);
   }
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .brand{font-weight:700;letter-spacing:-.02em;font-size:16px;text-decoration:none;}
+  .brand span{color:var(--accent);}
+  .nav-links{display:none;gap:28px;font-size:14.5px;}
+  .nav-links a{text-decoration:none;color:var(--muted);transition:color .2s;}
+  .nav-links a:hover{color:var(--ink);}
+  @media(min-width:760px){.nav-links{display:flex;}}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#0B2A33 0%,#0E3743 55%,#134A57 100%);color:#F2F6F6;}
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.10) 1px, transparent 1px);
+    background-size:22px 22px;opacity:.5;
+    mask-image:radial-gradient(circle at 30% 20%, #000 0%, transparent 70%);
+    -webkit-mask-image:radial-gradient(circle at 30% 20%, #000 0%, transparent 70%);
+  }
+  .hero-in{
+    position:relative;padding:72px 0 88px;
+    display:grid;grid-template-columns:1fr;gap:40px;align-items:center;
+  }
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;letter-spacing:.02em;
+    background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.18);
+    color:#DCEAEC;padding:7px 14px;border-radius:999px;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(228,87,61,.22);}
   h1{
-    font-family:Georgia,"Times New Roman",serif;
-    font-weight:400;
-    font-size:clamp(38px,7vw,64px);
-    line-height:1.05;
-    letter-spacing:-.01em;
-    margin:0 0 20px;
+    margin:22px 0 18px;
+    font-size:clamp(44px,9vw,88px);
+    line-height:.98;letter-spacing:-.035em;font-weight:800;
   }
-  .lede{
-    font-size:clamp(18px,2.4vw,21px);
-    color:var(--ink-soft);
-    max-width:34ch;
-    margin:0;
+  h1 em{font-style:normal;color:#F2B8A8;}
+  .hero p.lead{
+    margin:0 0 30px;max-width:46ch;font-size:clamp(17px,2.2vw,20px);
+    color:#C7D8DB;line-height:1.55;
+  }
+  .btns{display:flex;flex-wrap:wrap;gap:12px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:13px 22px;border-radius:999px;font-size:15px;font-weight:600;
+    text-decoration:none;border:1px solid transparent;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+  }
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 24px rgba(228,87,61,.32);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(228,87,61,.42);}
+  .btn-ghost{border-color:rgba(255,255,255,.28);color:#EAF2F3;}
+  .btn-ghost:hover{background:rgba(255,255,255,.08);transform:translateY(-2px);}
+
+  .mark{
+    position:relative;justify-self:center;width:min(300px,72vw);aspect-ratio:1;
+    display:grid;place-items:center;
+  }
+  .mark .ring{
+    position:absolute;inset:0;border-radius:50%;
+    border:1px solid rgba(255,255,255,.22);
+  }
+  .mark .ring:nth-child(2){inset:26px;border-color:rgba(255,255,255,.14);}
+  .mark .ring:nth-child(3){inset:52px;border-color:rgba(255,255,255,.10);}
+  .mark .core{
+    width:58%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #1C5A69, #0B2A33 70%);
+    border:1px solid rgba(255,255,255,.16);
+    display:grid;place-items:center;
+    font-size:clamp(38px,7vw,56px);font-weight:800;letter-spacing:-.04em;color:#EAF2F3;
+    box-shadow:inset 0 0 40px rgba(0,0,0,.35), 0 20px 50px rgba(0,0,0,.25);
+    animation:float 7s ease-in-out infinite;
+  }
+  .mark .core span{color:var(--accent);}
+  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+
+  @media(min-width:900px){
+    .hero-in{grid-template-columns:1.15fr .85fr;padding:104px 0 120px;}
+    .mark{width:340px;}
   }
 
-  section{padding:64px 0;border-top:1px solid var(--rule);}
-  h2{
-    font-family:Georgia,"Times New Roman",serif;
-    font-weight:400;
-    font-size:14px;
-    letter-spacing:.14em;
-    text-transform:uppercase;
-    color:var(--ink-soft);
-    margin:0 0 32px;
-  }
-  p{margin:0 0 20px;max-width:62ch;}
-  p:last-child{margin-bottom:0;}
+  /* ---------- focus strip ---------- */
+  .strip{border-bottom:1px solid var(--line);background:var(--white);}
+  .strip-in{display:flex;flex-wrap:wrap;gap:10px 28px;padding:18px 0;font-size:14px;color:var(--muted);}
+  .strip-in b{color:var(--ink);font-weight:600;}
+  .strip-in span{display:inline-flex;align-items:center;gap:8px;}
+  .strip-in i{width:5px;height:5px;border-radius:50%;background:var(--accent);display:inline-block;font-style:normal;}
 
-  .projects{
-    display:grid;
-    grid-template-columns:1fr;
-    gap:20px;
+  /* ---------- sections ---------- */
+  section{padding:84px 0;}
+  .label{
+    font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--accent);font-weight:700;margin:0 0 14px;
   }
-  .project{
-    background:var(--card);
-    border:1px solid var(--rule);
-    border-radius:6px;
-    padding:26px 26px 22px;
-    display:flex;
-    flex-direction:column;
-    gap:8px;
-  }
-  .project h3{
-    margin:0;
-    font-size:18px;
-    font-weight:600;
-    letter-spacing:-.01em;
-  }
-  .project h3 a{border-bottom:none;}
-  .project h3 a:hover{border-bottom:1px solid var(--accent);}
-  .project p{
-    margin:0;
-    color:var(--ink-soft);
-    font-size:15.5px;
-    line-height:1.55;
-    max-width:none;
-  }
-  .tags{
-    font-size:13px;
-    letter-spacing:.04em;
-    color:var(--accent);
-    margin-top:2px;
-  }
+  h2{margin:0 0 16px;font-size:clamp(30px,4.4vw,44px);line-height:1.08;letter-spacing:-.03em;}
+  .sub{margin:0 0 44px;max-width:56ch;color:var(--muted);font-size:17px;}
 
-  .contact p{max-width:48ch;}
-  .contact .links{
-    margin-top:8px;
-    display:flex;
-    flex-wrap:wrap;
-    gap:10px 28px;
-    font-size:16px;
+  /* ---------- projects ---------- */
+  .grid{display:grid;grid-template-columns:1fr;gap:20px;}
+  @media(min-width:760px){.grid{grid-template-columns:1fr 1fr;}}
+  @media(min-width:1040px){.grid{grid-template-columns:repeat(3,1fr);}}
+  .card{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 24px 22px;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;gap:10px;text-decoration:none;
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    position:relative;overflow:hidden;
   }
+  .card::after{
+    content:"";position:absolute;left:0;right:0;top:0;height:3px;
+    background:var(--accent);transform:scaleX(0);transform-origin:left;
+    transition:transform .28s ease;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#CFC8BB;}
+  .card:hover::after{transform:scaleX(1);}
+  .card .num{font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.08em;}
+  .card h3{margin:0;font-size:20px;letter-spacing:-.015em;font-weight:700;}
+  .card p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.55;}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:12px;}
+  .tag{font-size:12px;color:var(--ink-2);background:#EEF1F0;border-radius:999px;padding:4px 10px;}
 
-  footer{
-    border-top:1px solid var(--rule);
-    padding:32px 0 56px;
-    font-size:14px;
-    color:var(--ink-soft);
+  /* ---------- about ---------- */
+  .about-grid{display:grid;grid-template-columns:1fr;gap:36px;}
+  @media(min-width:900px){.about-grid{grid-template-columns:.9fr 1.1fr;gap:56px;}}
+  .about-copy p{margin:0 0 18px;font-size:17.5px;color:#25424B;max-width:52ch;}
+  .about-copy p:last-child{margin-bottom:0;}
+  .panel{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;box-shadow:var(--shadow);
+  }
+  .panel h3{margin:0 0 16px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
+  .panel ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;}
+  .panel li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;}
+  .panel li i{
+    flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:var(--accent);
+    margin-top:8px;font-style:normal;
   }
 
-  @media (min-width:720px){
-    .projects{grid-template-columns:1fr 1fr;gap:24px;}
-    header{padding:128px 0 96px;}
-    section{padding:80px 0;}
+  /* ---------- contact ---------- */
+  .contact{
+    background:linear-gradient(160deg,#0B2A33,#123E4A);
+    color:#EAF2F3;border-radius:24px;padding:56px 32px;margin:0 0 84px;
+    position:relative;overflow:hidden;
+  }
+  .contact::before{
+    content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;
+    background:radial-gradient(circle,rgba(228,87,61,.30),transparent 65%);
+  }
+  .contact h2{color:#fff;position:relative;}
+  .contact p{color:#C7D8DB;max-width:48ch;margin:0 0 28px;position:relative;}
+  .contact .btns{position:relative;}
+
+  footer{padding:0 0 56px;color:var(--muted);font-size:14px;}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(18px);animation:rise .7s cubic-bezier(.2,.7,.3,1) forwards;}
+  .reveal:nth-child(2){animation-delay:.06s;}
+  .reveal:nth-child(3){animation-delay:.12s;}
+  .reveal:nth-child(4){animation-delay:.18s;}
+  .reveal:nth-child(5){animation-delay:.24s;}
+  @keyframes rise{to{opacity:1;transform:none;}}
+  @media(prefers-reduced-motion:reduce){
+    .reveal{animation:none;opacity:1;transform:none;}
+    .mark .core{animation:none;}
+    html{scroll-behavior:auto;}
   }
 </style>
 </head>
 <body>
 
-<div class="wrap">
-
-  <header>
-    <p class="eyebrow">Computational intelligence &amp; data</p>
-    <h1>Shahd Mordy</h1>
-    <p class="lede">AI student at Innovation University in Egypt. I build small systems in Python, from fuzzy logic to neural networks.</p>
-  </header>
-
-  <section id="about">
-    <h2>About</h2>
-    <p>I study artificial intelligence at Innovation University, with a focus on computational intelligence and data. Most of my work starts with a vague question, like how good a book is for a particular reader, or which rock a camera is looking at, and ends with a small system that answers it.</p>
-    <p>I work mostly in Python: fuzzy inference, neural networks, genetic algorithms, and the pandas work that comes before any of it.</p>
-  </section>
-
-  <section id="projects">
-    <h2>Projects</h2>
-    <div class="projects">
-
-      <article class="project">
-        <h3><a href="https://github.com/shahdmordy58-png/smart-library">Smart Library</a></h3>
-        <p>A library management desktop app: books and readers, borrowing and returns, search, and recommendations from what a reader borrows most.</p>
-        <span class="tags">Python · Tkinter · OOP</span>
-      </article>
-
-      <article class="project">
-        <h3><a href="https://github.com/shahdmordy58-png/fuzzy-book-recommender">Fuzzy book recommender</a></h3>
-        <p>A Mamdani fuzzy system that turns interest, rating and reading level into one recommendation score, with eleven rules and centroid defuzzification.</p>
-        <span class="tags">Python · NumPy</span>
-      </article>
-
-      <article class="project">
-        <h3><a href="https://github.com/shahdmordy58-png/ann-book-rating">Book rating prediction</a></h3>
-        <p>A small neural network that predicts a book's average rating from its author's track record and its popularity, with an ablation showing where the signal comes from.</p>
-        <span class="tags">Python · scikit-learn</span>
-      </article>
-
-      <article class="project">
-        <h3><a href="https://github.com/shahdmordy58-png/ga-optimization">Genetic algorithm</a></h3>
-        <p>A genetic algorithm that minimises a two-variable function through selection, midpoint crossover and mutation, with the convergence plotted per generation.</p>
-        <span class="tags">Python · matplotlib</span>
-      </article>
-
-      <article class="project">
-        <h3><a href="https://github.com/shahdmordy58-png/titanic-pandas">Titanic data analysis</a></h3>
-        <p>Cleaning and analysing the Titanic dataset in pandas: missing values, duplicates, types, then survival rates by sex and ticket class.</p>
-        <span class="tags">Python · pandas</span>
-      </article>
-
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">Shahd Mordy<span>.</span></a>
+    <div class="nav-links">
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
     </div>
-  </section>
+  </div>
+</nav>
 
-  <section id="contact" class="contact">
-    <h2>Contact</h2>
-    <p>Open to internships and student collaborations.</p>
-    <div class="links">
-      <a href="mailto:shahdmordy58@gmail.com">shahdmordy58@gmail.com</a>
-      <a href="https://github.com/shahdmordy58-png">github.com/shahdmordy58-png</a>
+<header class="hero" id="top">
+  <div class="wrap hero-in">
+    <div>
+      <span class="pill"><span class="dot"></span> AI student · Innovation University</span>
+      <h1>Shahd<br>Mordy<em>.</em></h1>
+      <p class="lead">I build small intelligent systems in Python: fuzzy logic that scores a book for a reader, a network that predicts its rating, a genetic algorithm that searches for the minimum.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="#projects">View projects</a>
+        <a class="btn btn-ghost" href="mailto:shahdmordy58@gmail.com">Get in touch</a>
+      </div>
     </div>
-  </section>
+    <div class="mark" aria-hidden="true">
+      <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+      <div class="core">S<span>M</span></div>
+    </div>
+  </div>
+</header>
 
-  <footer>
-    <span>Shahd Mordy · Egypt</span>
-  </footer>
-
+<div class="strip">
+  <div class="wrap strip-in">
+    <span><i></i><b>Computational intelligence</b></span>
+    <span><i></i>Fuzzy systems</span>
+    <span><i></i>Neural networks</span>
+    <span><i></i>Genetic algorithms</span>
+    <span><i></i>Data analysis</span>
+  </div>
 </div>
+
+<section id="projects">
+  <div class="wrap">
+    <p class="label">Selected work</p>
+    <h2>Five projects, all in Python</h2>
+    <p class="sub">Coursework and side builds, each one finished end to end: code, results and a README that explains the thinking.</p>
+
+    <div class="grid">
+      <a class="card reveal" href="https://github.com/shahdmordy58-png/smart-library">
+        <span class="num">01</span>
+        <h3>Smart Library</h3>
+        <p>A library management desktop app: books and readers, borrowing and returns, search, and recommendations built from what a reader borrows most.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Tkinter</span><span class="tag">OOP</span></div>
+      </a>
+
+      <a class="card reveal" href="https://github.com/shahdmordy58-png/fuzzy-book-recommender">
+        <span class="num">02</span>
+        <h3>Fuzzy book recommender</h3>
+        <p>A Mamdani fuzzy system that turns interest, rating and reading level into one recommendation score, with eleven rules and centroid defuzzification.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">NumPy</span></div>
+      </a>
+
+      <a class="card reveal" href="https://github.com/shahdmordy58-png/ann-book-rating">
+        <span class="num">03</span>
+        <h3>Book rating prediction</h3>
+        <p>A small neural network that predicts a book's average rating from its author's track record and its popularity, with an ablation showing where the signal comes from.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span></div>
+      </a>
+
+      <a class="card reveal" href="https://github.com/shahdmordy58-png/ga-optimization">
+        <span class="num">04</span>
+        <h3>Genetic algorithm</h3>
+        <p>A genetic algorithm that minimises a two-variable function through selection, midpoint crossover and mutation, with convergence plotted per generation.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">matplotlib</span></div>
+      </a>
+
+      <a class="card reveal" href="https://github.com/shahdmordy58-png/titanic-pandas">
+        <span class="num">05</span>
+        <h3>Titanic data analysis</h3>
+        <p>Cleaning and analysing the Titanic dataset in pandas: missing values, duplicates, types, then survival rates by sex and ticket class.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">pandas</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div>
+      <p class="label">About</p>
+      <h2>Vague questions, small systems</h2>
+    </div>
+    <div class="about-copy">
+      <p>I study artificial intelligence at Innovation University in Egypt, with a focus on computational intelligence and data. Most of my work starts with a vague question, like how good a book is for a particular reader, and ends with a small system that answers it.</p>
+      <p>I work mostly in Python, and I care about the honest version of a result: what the model actually learned, and where it stops being useful.</p>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:44px;">
+    <div class="panel">
+      <h3>Currently</h3>
+      <ul>
+        <li><i></i>Studying AI at Innovation University, Egypt</li>
+        <li><i></i>Building in Python: fuzzy inference, neural networks, genetic algorithms</li>
+        <li><i></i>Looking for internships and student collaborations</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="contact" id="contact" style="padding:56px 32px;">
+    <h2>Let's talk.</h2>
+    <p>Open to internships, student projects and anything that mixes data with a decision.</p>
+    <div class="btns">
+      <a class="btn btn-primary" href="mailto:shahdmordy58@gmail.com">shahdmordy58@gmail.com</a>
+      <a class="btn btn-ghost" href="https://github.com/shahdmordy58-png">GitHub</a>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Shahd Mordy · Egypt</span>
+    <span>Built with plain HTML and CSS</span>
+  </div>
+</footer>
 
 </body>
 </html>
