@@ -75,15 +75,37 @@
   .btn-soft{background:var(--white);border:1px solid rgba(25,26,46,.09);box-shadow:var(--shadow);}
 
 
-  .hero-art{display:flex;justify-content:center;margin:6px 0 8px;}
-  .hero-art .orb{
-    width:150px;height:150px;border-radius:50%;
-    background:linear-gradient(135deg,var(--indigo),#8B7CF6 55%,#34D399);
-    display:grid;place-items:center;color:#fff;font-weight:800;font-size:40px;letter-spacing:-.02em;
-    box-shadow:0 24px 60px rgba(79,70,229,.35);
-    animation:floaty 7s ease-in-out infinite;
+  .hero-grid{display:flex;flex-direction:column;align-items:center;gap:26px;}
+  .id-card{
+    order:-1;width:100%;max-width:342px;text-align:left;
+    background:rgba(255,255,255,.9);border:1px solid rgba(25,26,46,.08);
+    border-radius:22px;padding:22px 22px 14px;
+    box-shadow:0 2px 6px rgba(25,26,46,.05), 0 22px 50px rgba(25,26,46,.09);
+    backdrop-filter:blur(10px);
   }
-  @keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+  .id-card .who{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+  .id-card .ava{
+    width:44px;height:44px;border-radius:50%;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--indigo),#8B7CF6 55%,#34D399);
+    color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:.01em;
+    box-shadow:0 10px 24px rgba(79,70,229,.30);
+  }
+  .id-card .who b{display:block;font-size:16.5px;letter-spacing:-.01em;}
+  .id-card .who small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;}
+  .id-card p{margin:0 0 8px;font-size:14px;line-height:1.55;color:var(--muted);}
+  .id-card .row{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid rgba(25,26,46,.07);font-size:13.5px;}
+  .id-card .row .k{flex:0 0 50px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+  .id-card .row .v{color:var(--indigo);font-weight:600;word-break:break-word;}
+  .id-card .row:hover .v{color:#8B7CF6;}
+  @media(min-width:900px){
+    .hero{text-align:left;}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 342px;gap:56px;align-items:center;}
+    .id-card{order:0;max-width:none;}
+    h1{margin:0 0 18px;}
+    .lede{margin:0 0 28px;}
+    .cta{justify-content:flex-start;}
+    .chips{justify-content:flex-start;padding-top:28px;}
+  }
   .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:760px;margin:44px auto 0;}
   @media(min-width:720px){.stats{grid-template-columns:repeat(4,1fr);}}
   .stat{background:var(--white);border:1px solid rgba(25,26,46,.07);border-radius:18px;padding:20px 16px;text-align:center;box-shadow:var(--shadow);}
@@ -156,19 +178,34 @@
 
 <header class="hero wrap" id="top">
   <span class="tag"><i></i>AI student · Innovation University</span>
-  <div class="hero-art"><div class="orb">SM</div></div>
-  <h1>Shahd <em>Mordy.</em></h1>
-  <p class="lede">Machine learning, computer vision and data analysis, mostly in Python. I like the point where a spreadsheet starts answering a question.</p>
-  <div class="cta">
-    <a class="btn btn-main" href="#work">Explore projects</a>
-    <a class="btn btn-soft" href="mailto:shahdmordy58@gmail.com">Say hello</a>
-  </div>
-  <div class="chips">
-    <span class="chip"><b>Machine learning</b></span>
-    <span class="chip">Computer vision</span>
-    <span class="chip">Data analysis</span>
-    <span class="chip">Python</span>
-    <span class="chip">Writing</span>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <h1>Shahd <em>Mordy.</em></h1>
+      <p class="lede">Machine learning, computer vision and data analysis, mostly in Python. I like the point where a spreadsheet starts answering a question.</p>
+      <div class="cta">
+        <a class="btn btn-main" href="#work">Explore projects</a>
+        <a class="btn btn-soft" href="mailto:shahdmordy58@gmail.com">Say hello</a>
+      </div>
+      <div class="chips">
+        <span class="chip"><b>Machine learning</b></span>
+        <span class="chip">Computer vision</span>
+        <span class="chip">Data analysis</span>
+        <span class="chip">Python</span>
+        <span class="chip">Writing</span>
+      </div>
+    </div>
+    <aside class="id-card">
+      <div class="who">
+        <span class="ava">SM</span>
+        <span>
+          <b>Shahd Mordy</b>
+          <small>Innovation University, Egypt</small>
+        </span>
+      </div>
+      <p>AI student in Egypt. Works in machine learning, computer vision and data analysis, mostly in Python. Loves writing, with strong English.</p>
+      <a class="row" href="mailto:shahdmordy58@gmail.com"><span class="k">Email</span><span class="v">shahdmordy58@gmail.com</span></a>
+      <a class="row" href="https://github.com/shahdmordy58-png"><span class="k">GitHub</span><span class="v">github.com/shahdmordy58-png</span></a>
+    </aside>
   </div>
 </header>
 
