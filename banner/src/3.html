@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Banner option 3</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{width:1584px;height:396px;overflow:hidden;}
+  body{
+    background:#FBFAF7;color:#191A2E;position:relative;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wash{
+    position:absolute;inset:0;
+    background:
+      radial-gradient(820px 400px at 92% 0%, rgba(52,211,153,.20), transparent 62%),
+      radial-gradient(720px 380px at 56% 124%, rgba(139,124,246,.20), transparent 64%);
+  }
+  .ring{
+    position:absolute;right:56px;top:50%;transform:translateY(-50%);
+    width:270px;height:270px;border-radius:50%;
+    background:linear-gradient(135deg,rgba(79,70,229,.10),rgba(52,211,153,.10));
+    border:1px solid rgba(79,70,229,.16);
+    display:grid;place-items:center;
+  }
+  .ring b{font-size:52px;letter-spacing:-.03em;font-weight:800;background:linear-gradient(120deg,#4F46E5,#34D399);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .inner{position:absolute;left:360px;top:50%;transform:translateY(-50%);width:940px;}
+  .eyebrow{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:#4F46E5;font-weight:700;}
+  h1{margin-top:14px;font-size:66px;line-height:1;letter-spacing:-.04em;font-weight:800;}
+  h1 em{font-style:normal;background:linear-gradient(100deg,#4F46E5,#8B7CF6 58%,#34D399);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .line{margin-top:14px;font-size:21px;color:#3B3B52;font-weight:600;}
+  .chips{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap;}
+  .chip{
+    display:inline-flex;align-items:center;gap:9px;
+    background:#fff;border:1px solid rgba(25,26,46,.09);border-radius:999px;
+    padding:9px 16px;font-size:14.5px;color:#3B3B52;
+    box-shadow:0 4px 14px rgba(25,26,46,.06);
+  }
+  .chip i{width:7px;height:7px;border-radius:50%;background:#4F46E5;display:inline-block;}
+  .chip.mint i{background:#34D399;}
+  .chip.lilac i{background:#8B7CF6;}
+</style>
+</head>
+<body>
+  <div class="wash"></div>
+  <div class="ring"><b>SM</b></div>
+  <div class="inner">
+    <div class="eyebrow">AI student · Innovation University, Egypt</div>
+    <h1>Shahd <em>Mordy.</em></h1>
+    <div class="line">Machine learning, computer vision and data analysis</div>
+    <div class="chips">
+      <span class="chip"><i></i>shahdmordy58@gmail.com</span>
+      <span class="chip mint"><i></i>github.com/shahdmordy58-png</span>
+      <span class="chip lilac"><i></i>shahdmordy58-png.github.io</span>
+    </div>
+  </div>
+</body>
+</html>
