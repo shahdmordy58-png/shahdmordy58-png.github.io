@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shahd Mordy — AI student</title>
+<meta name="description" content="Shahd Mordy, AI student at Innovation University in Egypt, focused on computational intelligence and data.">
+<style>
+  :root{
+    --ink:#0F2E38;
+    --ink-soft:#39525A;
+    --paper:#F7F5F0;
+    --card:#FFFFFF;
+    --accent:#B85C38;
+    --rule:#DCD7CC;
+    --max:960px;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px;}
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:1px;}
+  a:hover{color:var(--accent);}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px;}
+
+  header{padding:96px 0 72px;}
+  .eyebrow{
+    font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);font-weight:600;margin:0 0 20px;
+  }
+  h1{
+    font-family:Georgia,"Times New Roman",serif;
+    font-weight:400;
+    font-size:clamp(38px,7vw,64px);
+    line-height:1.05;
+    letter-spacing:-.01em;
+    margin:0 0 20px;
+  }
+  .lede{
+    font-size:clamp(18px,2.4vw,21px);
+    color:var(--ink-soft);
+    max-width:34ch;
+    margin:0;
+  }
+
+  section{padding:64px 0;border-top:1px solid var(--rule);}
+  h2{
+    font-family:Georgia,"Times New Roman",serif;
+    font-weight:400;
+    font-size:14px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:0 0 32px;
+  }
+  p{margin:0 0 20px;max-width:62ch;}
+  p:last-child{margin-bottom:0;}
+
+  .projects{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:20px;
+  }
+  .project{
+    background:var(--card);
+    border:1px solid var(--rule);
+    border-radius:6px;
+    padding:26px 26px 22px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .project h3{
+    margin:0;
+    font-size:18px;
+    font-weight:600;
+    letter-spacing:-.01em;
+  }
+  .project h3 a{border-bottom:none;}
+  .project h3 a:hover{border-bottom:1px solid var(--accent);}
+  .project p{
+    margin:0;
+    color:var(--ink-soft);
+    font-size:15.5px;
+    line-height:1.55;
+    max-width:none;
+  }
+  .tags{
+    font-size:13px;
+    letter-spacing:.04em;
+    color:var(--accent);
+    margin-top:2px;
+  }
+
+  .contact p{max-width:48ch;}
+  .contact .links{
+    margin-top:8px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 28px;
+    font-size:16px;
+  }
+
+  footer{
+    border-top:1px solid var(--rule);
+    padding:32px 0 56px;
+    font-size:14px;
+    color:var(--ink-soft);
+  }
+
+  @media (min-width:720px){
+    .projects{grid-template-columns:1fr 1fr;gap:24px;}
+    header{padding:128px 0 96px;}
+    section{padding:80px 0;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">Computational intelligence &amp; data</p>
+    <h1>Shahd Mordy</h1>
+    <p class="lede">AI student at Innovation University in Egypt. I build small systems in Python, from fuzzy logic to neural networks.</p>
+  </header>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>I study artificial intelligence at Innovation University, with a focus on computational intelligence and data. Most of my work starts with a vague question, like how good a book is for a particular reader, or which rock a camera is looking at, and ends with a small system that answers it.</p>
+    <p>I work mostly in Python: fuzzy inference, neural networks, genetic algorithms, and the pandas work that comes before any of it.</p>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+
+      <article class="project">
+        <h3><a href="https://github.com/shahdmordy58-png/smart-library">Smart Library</a></h3>
+        <p>A library management desktop app: books and readers, borrowing and returns, search, and recommendations from what a reader borrows most.</p>
+        <span class="tags">Python · Tkinter · OOP</span>
+      </article>
+
+      <article class="project">
+        <h3><a href="https://github.com/shahdmordy58-png/fuzzy-book-recommender">Fuzzy book recommender</a></h3>
+        <p>A Mamdani fuzzy system that turns interest, rating and reading level into one recommendation score, with eleven rules and centroid defuzzification.</p>
+        <span class="tags">Python · NumPy</span>
+      </article>
+
+      <article class="project">
+        <h3><a href="https://github.com/shahdmordy58-png/ann-book-rating">Book rating prediction</a></h3>
+        <p>A small neural network that predicts a book's average rating from its author's track record and its popularity, with an ablation showing where the signal comes from.</p>
+        <span class="tags">Python · scikit-learn</span>
+      </article>
+
+      <article class="project">
+        <h3><a href="https://github.com/shahdmordy58-png/ga-optimization">Genetic algorithm</a></h3>
+        <p>A genetic algorithm that minimises a two-variable function through selection, midpoint crossover and mutation, with the convergence plotted per generation.</p>
+        <span class="tags">Python · matplotlib</span>
+      </article>
+
+      <article class="project">
+        <h3><a href="https://github.com/shahdmordy58-png/titanic-pandas">Titanic data analysis</a></h3>
+        <p>Cleaning and analysing the Titanic dataset in pandas: missing values, duplicates, types, then survival rates by sex and ticket class.</p>
+        <span class="tags">Python · pandas</span>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Contact</h2>
+    <p>Open to internships and student collaborations.</p>
+    <div class="links">
+      <a href="mailto:shahdmordy58@gmail.com">shahdmordy58@gmail.com</a>
+      <a href="https://github.com/shahdmordy58-png">github.com/shahdmordy58-png</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>Shahd Mordy · Egypt</span>
+  </footer>
+
+</div>
+
+</body>
+</html>
